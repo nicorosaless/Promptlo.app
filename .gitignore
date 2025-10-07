@@ -1,0 +1,21 @@
+### OptiPrompt ignore rules
+# Python backend virtual env (moverlo fuera del bundle y excluir para evitar duplicados LICENSE)
+OptiPrompt/OptiPrompt/Resources/backend_py/.venv/
+
+# Bytecode / caches
+**/__pycache__/
+*.pyc
+
+# Ollama model cache local (si lo llegaras a copiar accidentalmente)
+**/ollama_models_cache/
+
+# Dist-info / metadata de paquetes (no deben entrar en el bundle)
+**/*.dist-info/
+**/*.egg-info/
+
+# Logs temporales
+*.log
+.history
+.venv/
+.env
+.DS_Store
