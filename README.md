@@ -1,68 +1,78 @@
-# OptiPrompt
+# Promptlo (formerly OptiPrompt)
 
-Aplicación macOS para optimizar prompts localmente usando modelos gestionados por Ollama.
+macOS app to optimize and refine prompts locally using models managed by Ollama.
 
-## Características Clave
-- Hotkey global: selecciona texto en cualquier app, lo optimiza y reemplaza.
-- Doble modo de ejecución: HTTP directo o WebSocket (streaming incremental).
-- Backend FastAPI embebido + venv (no requiere que el usuario instale dependencias Python manualmente).
-- Prewarm automático del modelo para reducir la latencia del primer uso.
-- Métricas (TTFB y duración total) y notificaciones.
-- Gestión de modelo seleccionado y fallback si no está instalado.
+## Key Features
+- Global hotkey: select text in any app, optimize it, and replace it.
+- Embedded FastAPI backend + venv (no need for users to manually install Python dependencies).
+- Automatic model prewarming to reduce first-use latency.
+- Metrics (TTFB and total duration) and notifications.
+- Management of selected model and fallback if not installed.
 
-## Primer Uso (Usuario Final)
-1. Instala Ollama desde https://ollama.com/download y ejecuta la app (deja el daemon corriendo).
-2. (Opcional) Descarga un modelo ligero en terminal:
-   ```bash
-   ollama pull gemma2:2b
-   ```
-3. Abre OptiPrompt.app. Verás la ventana principal y tras unos segundos el backend quedará listo (prewarm auto).
-4. Abre cualquier editor, selecciona texto y pulsa el atajo por defecto `⌘⇧O` (cmd+shift+o).
-5. El texto se reemplazará por la versión optimizada; notificación con latencia y modelo.
+## First Use (End User)
+1. Install Ollama from https://ollama.com/download and run the app (leave the daemon running).
+2. (Optional) Download a lightweight model in the terminal:
+  ```bash
+  ollama pull gemma2:2b
+  ```
+3. Open Promptlo.app. You will see the main window, and after a few seconds, the backend will be ready (automatic prewarm + embedded backend).
+4. Open any editor, select text, and press the default shortcut `⌘⇧O` (cmd+shift+o) (or your configured hotkey).
+5. The text will be replaced with the optimized version; notification with latency and model.
 
-Si el modelo no estaba instalado, el backend intentará instalarlo (puede tardar) o hará fallback temporal.
+If the model was not installed, the backend will try to install it (may take a while) or will temporarily fall back to another.
 
-## Atajos / Ajustes
-- Cambia modelo, system prompt y modo streaming en Ajustes (icono engranaje o menú Settings).
-- Puedes desactivar reemplazo automático para sólo ver resultado y copiarlo.
+## Shortcuts / Settings
+- Change model and system prompt in Settings (gear icon or Settings menu).
+- You can disable automatic replacement to only see the result and copy it.
 
-## Streaming WebSocket
-Si el modelo y entorno colaboran, verás el contenido aparecer de forma incremental. Si no hay streaming real (modelo demasiado rápido) el resultado llega casi completo; igualmente se muestra. El sistema hace fallback a HTTP si falla el WS.
-
-## Estructura Simplificada
+## Simplified Structure (after build)
 ```
-OptiPrompt.app
+Promptlo.app
   Contents/
-    MacOS/ (binario Swift)
-    Resources/
-      backend_py/
-        app.py
-        requirements.txt
-        venv/ (dependencias Python)
+   MacOS/ (Swift binary)
+   Resources/
+    backend_py/
+      app.py
+      requirements.txt
+      venv/ (Python dependencies)
 ```
 
-## Prewarm
-En el primer arranque tras health se lanza una petición ligera a `/api/optimize` para cargar pesos en memoria. Se puede desactivar con la variable `OPTIPROMPT_DISABLE_PREWARM=1`.
+## Backend Embedding & Prewarm
+The Python FastAPI backend lives in `Resources/backend_py` and is copied automatically into the app bundle via a Run Script build phase (`Embed Backend`). No manual setup is required for users. A lightweight request is launched after the first successful health check to load model weights (disable by setting `OPTIPROMPT_DISABLE_PREWARM=1`).
 
-## Desarrollo Rápido
+If you modify backend Python dependencies:
 ```bash
-# Preparar venv embebido (si cambias requirements)
+./Scripts/prepare_backend.sh   # recreate / update the venv & requirements
+```
+Then rebuild the app so the updated folder is re‑embedded.
+
+## Quick Development
+```bash
+# Prepare embedded venv (if you change requirements)
 ./Scripts/prepare_backend.sh
-# Ejecutar backend manual (opcional)
+# Run manual backend (optional)
 python OptiPrompt/OptiPrompt/OptiPrompt/Resources/backend_py/app.py
-# Lanzar app desde Xcode
+# Launch app from Xcode
 ```
 
-## Problemas Comunes
-| Síntoma | Causa | Solución |
-|--------|-------|----------|
-| WS no muestra incremental | Modelo responde en un bloque o compresión | Forzar modo char env vars (ver PACKAGING.md) o aceptar flush final |
-| Error fastapi import | venv no creado | Ejecutar `prepare_backend.sh` |
-| Modelo no encontrado | No instalado en Ollama | `ollama pull gemma2:2b` |
-| TTFB alto primer uso | Modelo cold start | Prewarm (ya automático) |
+## Common Issues
+| Symptom | Cause | Solution |
+|---|---|---|
+| FastAPI import error | venv not created / not embedded | Run `prepare_backend.sh` and rebuild |
+| Model not found | Not installed in Ollama | `ollama pull gemma2:2b` or rely on auto‑pull |
+| High TTFB first use | Model cold start | Prewarm (automatic) |
+| Download progress stalls at ~93% | Synthetic ramp waiting for real layer metrics | Pending enhancement: parse layer counts & bytes (see TODO) |
 
-## Licencia
-MIT (añade aquí tu texto de licencia si aplica).
+## Roadmap (Short List)
+| Item | Status |
+|------|--------|
+| Real-time parsing of layer counts for pull progress (replace synthetic > 93%) | Planned |
+| Smarter adaptive polling (reduce CPU) | In place (2-stage) |
+| Configurable model presets & quality tiers | Planned |
+| Improved non-modal notifications | Planned |
+
+## License
+MIT (add your license text here if applicable).
 
 ---
-Documento generado para distribución inicial. Ajusta según evolucione el proyecto.
+Document generated for initial distribution. Adjust as the project evolves.

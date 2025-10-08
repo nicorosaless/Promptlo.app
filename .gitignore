@@ -1,21 +1,81 @@
-### OptiPrompt ignore rules
-# Python backend virtual env (moverlo fuera del bundle y excluir para evitar duplicados LICENSE)
-OptiPrompt/OptiPrompt/Resources/backend_py/.venv/
+### Promptlo (formerly OptiPrompt) ignore rules
 
-# Bytecode / caches
+# macOS Finder cruft
+.DS_Store
+.AppleDouble
+Icon?
+
+# Xcode / Derived Data / build outputs
+DerivedData/
+build/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserdatad/
+*.xcuserstate
+*.moved-aside
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# SwiftPM local indexes
+.swiftpm/xcode/
+
+# Python backend virtual env (exclude any venv variants)
+OptiPrompt/OptiPrompt/Resources/backend_py/venv/
+OptiPrompt/OptiPrompt/Resources/backend_py/.venv/
+venv/
+.venv/
+
+# Python bytecode / caches
 **/__pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Ollama model cache local (si lo llegaras a copiar accidentalmente)
-**/ollama_models_cache/
-
-# Dist-info / metadata de paquetes (no deben entrar en el bundle)
+# Python packaging metadata
 **/*.dist-info/
 **/*.egg-info/
+.eggs/
 
-# Logs temporales
+# Temporary / logs
 *.log
 .history
-.venv/
+*.swp
+*.swo
+
+# Environment / secrets
 .env
-.DS_Store
+.env.*
+
+# Editor settings
+.vscode/
+.idea/
+
+# Local model caches (prevent accidental huge commits)
+**/ollama_models_cache/
+
+# Coverage / test artifacts
+.coverage
+coverage/
+htmlcov/
+.pytest_cache/
+
+# Archive outputs
+*.zip
+*.tar
+*.tar.gz
+
+# App bundles (if built inside repo root)
+OptiPrompt.app/
+Promptlo.app/
+
+# Misc patch/merge conflict backups
+*.orig
+*.rej
