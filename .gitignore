@@ -1,3 +1,29 @@
+# macOS
+.DS_Store
+.history
+
+# Xcode
+build/
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# SwiftPM
+.swiftpm/
+.packages/
+
+# Backend Python
+__pycache__/
+*.py[cod]
+venv/
+
+# Logs
+*.log
+
+# App bundles staged
+OptiPrompt.app/
+Promptlo.app/
 ### Promptlo (formerly OptiPrompt) ignore rules
 
 # macOS Finder cruft

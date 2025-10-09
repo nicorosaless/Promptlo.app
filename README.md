@@ -38,7 +38,7 @@ Promptlo.app
 ```
 
 ## Backend Embedding & Prewarm
-The Python FastAPI backend lives in `Resources/backend_py` and is copied automatically into the app bundle via a Run Script build phase (`Embed Backend`). No manual setup is required for users. A lightweight request is launched after the first successful health check to load model weights (disable by setting `OPTIPROMPT_DISABLE_PREWARM=1`).
+The Python FastAPI backend lives in `Resources/backend_py` and is copied automatically into the app bundle via a Run Script build phase (`Embed Backend`). No manual setup is required for users. A lightweight request is launched after the first successful health check to load model weights (disable by setting `PROMPTLO_DISABLE_PREWARM=1`).
 
 If you modify backend Python dependencies:
 ```bash

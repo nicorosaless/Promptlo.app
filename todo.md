@@ -2,3 +2,4 @@
 2. Simplificar UI
  3. (EN CURSO) Progreso de descarga: actualmente usamos rampa sintética hasta ~93%-97%. Mejorar parseando stream de Ollama (capas x/y, bytes reales) para percent real y ETA fiable.
  4. Renombrar la app a Promptlo en todo el código, bundle, notificaciones y documentación.
+ 5. Dejar la app install ready

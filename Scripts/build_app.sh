@@ -31,7 +31,20 @@ if [[ -n "$SDK_VERSION_NUM" ]]; then
   fi
 fi
 
+# Try to auto-detect scheme if renamed to Promptlo
+if xcodebuild -list -project "$PROJ" >/dev/null 2>&1; then
+  LIST=$(xcodebuild -list -project "$PROJ" 2>/dev/null | sed -n '/Schemes:/,/^$/p' | sed '1d;$d' | sed 's/^\s\+//')
+  if echo "$LIST" | grep -q "Promptlo"; then
+    SCHEME="Promptlo"
+  elif echo "$LIST" | grep -q "OptiPrompt"; then
+    SCHEME="OptiPrompt"
+  elif [ -n "$LIST" ]; then
+    SCHEME=$(echo "$LIST" | head -n1)
+  fi
+fi
+
 echo "[build] Using SDK: $MAC_SDK"
+echo "[build] Using scheme: $SCHEME"
 xcodebuild \
   -project "$PROJ" \
   -scheme "$SCHEME" \
@@ -60,6 +73,12 @@ rm -rf "$STAGE_APP"
 cp -R "$APP_PATH" "$STAGE_APP"
 
 echo "[build] App staged at: $STAGE_APP"
+
+# Create a distributable zip preserving resource forks and parent directory
+ZIP_OUT="$BUILD_DIR/$(basename "$STAGE_APP").zip"
+rm -f "$ZIP_OUT"
+ditto -c -k --sequesterRsrc --keepParent "$STAGE_APP" "$ZIP_OUT"
+echo "[build] Zipped: $ZIP_OUT"
 
 echo "[build] Optionally preparing backend virtual environment (local run only)"
 REQ_FIX_PATH="$ROOT_DIR/OptiPrompt/OptiPrompt/OptiPrompt/Resources/backend_py/requirements.txt"

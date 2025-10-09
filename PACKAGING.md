@@ -31,7 +31,7 @@ Después del build puedes validar:
 Si falta, verás: `FALTA: no se encontró backend_py/app.py`.
 
 ## 3. Prewarm automático
-Al primer arranque el `BackendProcessManager` hará health-check y un prewarm (llamada optimize mínima) para que el primer uso real sea más rápido. Se puede desactivar estableciendo la variable de entorno `OPTIPROMPT_DISABLE_PREWARM=1`.
+Al primer arranque el `BackendProcessManager` hará health-check y un prewarm (llamada optimize mínima) para que el primer uso real sea más rápido. Se puede desactivar estableciendo la variable de entorno `PROMPTLO_DISABLE_PREWARM=1`.
 
 ## 4. Build / Archive
 Usar Xcode (Product > Archive) o línea de comando:
