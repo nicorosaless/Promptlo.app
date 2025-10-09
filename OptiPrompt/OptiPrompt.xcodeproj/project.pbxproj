@@ -1,0 +1,665 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		12E677B32E93C96500D59D70 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 12E6779D2E93C96300D59D70 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 12E677A42E93C96300D59D70;
+			remoteInfo = OptiPrompt;
+		};
+		12E677BD2E93C96500D59D70 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 12E6779D2E93C96300D59D70 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 12E677A42E93C96300D59D70;
+			remoteInfo = OptiPrompt;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		12C95A9A2E93CAAB003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
+		12C95C972E93D87C003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
+		12C95CED2E9536FD003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
+		12C980F62E955042003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
+		12E677A52E93C96300D59D70 /* OptiPrompt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OptiPrompt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		12E677B22E93C96500D59D70 /* OptiPromptTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OptiPromptTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		12E677BC2E93C96500D59D70 /* OptiPromptUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OptiPromptUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		12E677A72E93C96300D59D70 /* OptiPrompt */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OptiPrompt;
+			sourceTree = "<group>";
+		};
+		12E677B52E93C96500D59D70 /* OptiPromptTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OptiPromptTests;
+			sourceTree = "<group>";
+		};
+		12E677BF2E93C96500D59D70 /* OptiPromptUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OptiPromptUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		12E677A22E93C96300D59D70 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12E677AF2E93C96500D59D70 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12E677B92E93C96500D59D70 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		12C95A9C2E93CAAB003A71A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		12C95C992E93D87C003A71A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		12C95CEF2E9536FD003A71A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		12C980F82E955042003A71A0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		12E6779C2E93C96300D59D70 = {
+			isa = PBXGroup;
+			children = (
+				12E677A72E93C96300D59D70 /* OptiPrompt */,
+				12E677B52E93C96500D59D70 /* OptiPromptTests */,
+				12E677BF2E93C96500D59D70 /* OptiPromptUITests */,
+				12E677A62E93C96300D59D70 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		12E677A62E93C96300D59D70 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				12E677A52E93C96300D59D70 /* OptiPrompt.app */,
+				12E677B22E93C96500D59D70 /* OptiPromptTests.xctest */,
+				12E677BC2E93C96500D59D70 /* OptiPromptUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		12E677A42E93C96300D59D70 /* OptiPrompt */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12E677C62E93C96500D59D70 /* Build configuration list for PBXNativeTarget "OptiPrompt" */;
+			buildPhases = (
+				12E677A12E93C96300D59D70 /* Sources */,
+				12E677A22E93C96300D59D70 /* Frameworks */,
+				F00C0PYB4CK3ND0000000001 /* Embed Backend */,
+				12E677A32E93C96300D59D70 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				12E677A72E93C96300D59D70 /* OptiPrompt */,
+			);
+			name = OptiPrompt;
+			packageProductDependencies = (
+			);
+			productName = OptiPrompt;
+			productReference = 12E677A52E93C96300D59D70 /* OptiPrompt.app */;
+			productType = "com.apple.product-type.application";
+		};
+		12E677B12E93C96500D59D70 /* OptiPromptTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12E677C92E93C96500D59D70 /* Build configuration list for PBXNativeTarget "OptiPromptTests" */;
+			buildPhases = (
+				12E677AE2E93C96500D59D70 /* Sources */,
+				12E677AF2E93C96500D59D70 /* Frameworks */,
+				12E677B02E93C96500D59D70 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				12E677B42E93C96500D59D70 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				12E677B52E93C96500D59D70 /* OptiPromptTests */,
+			);
+			name = OptiPromptTests;
+			packageProductDependencies = (
+			);
+			productName = OptiPromptTests;
+			productReference = 12E677B22E93C96500D59D70 /* OptiPromptTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		12E677BB2E93C96500D59D70 /* OptiPromptUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12E677CC2E93C96500D59D70 /* Build configuration list for PBXNativeTarget "OptiPromptUITests" */;
+			buildPhases = (
+				12E677B82E93C96500D59D70 /* Sources */,
+				12E677B92E93C96500D59D70 /* Frameworks */,
+				12E677BA2E93C96500D59D70 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				12E677BE2E93C96500D59D70 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				12E677BF2E93C96500D59D70 /* OptiPromptUITests */,
+			);
+			name = OptiPromptUITests;
+			packageProductDependencies = (
+			);
+			productName = OptiPromptUITests;
+			productReference = 12E677BC2E93C96500D59D70 /* OptiPromptUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		12E6779D2E93C96300D59D70 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					12E677A42E93C96300D59D70 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+					12E677B12E93C96500D59D70 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = 12E677A42E93C96300D59D70;
+					};
+					12E677BB2E93C96500D59D70 = {
+						CreatedOnToolsVersion = 26.0.1;
+						TestTargetID = 12E677A42E93C96300D59D70;
+					};
+				};
+			};
+			buildConfigurationList = 12E677A02E93C96300D59D70 /* Build configuration list for PBXProject "OptiPrompt" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 12E6779C2E93C96300D59D70;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 12E677A62E93C96300D59D70 /* Products */;
+			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 12C95C992E93D87C003A71A0 /* Products */;
+					ProjectRef = 12C95C972E93D87C003A71A0 /* OptiPrompt.xcodeproj */;
+				},
+				{
+					ProductGroup = 12C980F82E955042003A71A0 /* Products */;
+					ProjectRef = 12C980F62E955042003A71A0 /* OptiPrompt.xcodeproj */;
+				},
+				{
+					ProductGroup = 12C95CEF2E9536FD003A71A0 /* Products */;
+					ProjectRef = 12C95CED2E9536FD003A71A0 /* OptiPrompt.xcodeproj */;
+				},
+				{
+					ProductGroup = 12C95A9C2E93CAAB003A71A0 /* Products */;
+					ProjectRef = 12C95A9A2E93CAAB003A71A0 /* OptiPrompt.xcodeproj */;
+				},
+			);
+			projectRoot = "";
+			targets = (
+				12E677A42E93C96300D59D70 /* OptiPrompt */,
+				12E677B12E93C96500D59D70 /* OptiPromptTests */,
+				12E677BB2E93C96500D59D70 /* OptiPromptUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F00C0PYB4CK3ND0000000001 /* Embed Backend */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Embed Backend";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\nSRC_BACKEND=\"${SRCROOT}/OptiPrompt/Resources/backend_py\"\nDEST=\"${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}/Contents/Resources\"\nif [ -d \"$SRC_BACKEND\" ]; then\n  mkdir -p \"$DEST\"\n  rsync -a --delete \"$SRC_BACKEND\" \"$DEST\"\n  echo \"[EmbedBackend] Copied backend_py to bundle.\"\nelse\n  echo \"[EmbedBackend][warn] Source backend_py not found at $SRC_BACKEND\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		12E677A32E93C96300D59D70 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12E677B02E93C96500D59D70 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12E677BA2E93C96500D59D70 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		12E677A12E93C96300D59D70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12E677AE2E93C96500D59D70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		12E677B82E93C96500D59D70 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		12E677B42E93C96500D59D70 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 12E677A42E93C96300D59D70 /* OptiPrompt */;
+			targetProxy = 12E677B32E93C96500D59D70 /* PBXContainerItemProxy */;
+		};
+		12E677BE2E93C96500D59D70 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 12E677A42E93C96300D59D70 /* OptiPrompt */;
+			targetProxy = 12E677BD2E93C96500D59D70 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		12E677C42E93C96500D59D70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		12E677C52E93C96500D59D70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SUPPORTED_PLATFORMS = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		12E677C72E93C96500D59D70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WBTW48ZU96;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/OptiPrompt/Resources/backend_py/.venv/lib/python3.10/site-packages/pydantic_core",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SUPPORTED_PLATFORMS = "macosx";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPrompt;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.Promptlo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "";
+			};
+			name = Debug;
+		};
+		12E677C82E93C96500D59D70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = WBTW48ZU96;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/OptiPrompt/Resources/backend_py/.venv/lib/python3.10/site-packages/pydantic_core",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SUPPORTED_PLATFORMS = "macosx";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPrompt;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "";
+			};
+			name = Release;
+		};
+		12E677CA2E93C96500D59D70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPromptTests;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.PromptloTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OptiPrompt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OptiPrompt";
+			};
+			name = Debug;
+		};
+		12E677CB2E93C96500D59D70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPromptTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OptiPrompt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OptiPrompt";
+			};
+			name = Release;
+		};
+		12E677CD2E93C96500D59D70 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPromptUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.PromptloUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OptiPrompt;
+			};
+			name = Debug;
+		};
+		12E677CE2E93C96500D59D70 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPromptUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OptiPrompt;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12E677A02E93C96300D59D70 /* Build configuration list for PBXProject "OptiPrompt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12E677C42E93C96500D59D70 /* Debug */,
+				12E677C52E93C96500D59D70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		12E677C62E93C96500D59D70 /* Build configuration list for PBXNativeTarget "OptiPrompt" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12E677C72E93C96500D59D70 /* Debug */,
+				12E677C82E93C96500D59D70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		12E677C92E93C96500D59D70 /* Build configuration list for PBXNativeTarget "OptiPromptTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12E677CA2E93C96500D59D70 /* Debug */,
+				12E677CB2E93C96500D59D70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		12E677CC2E93C96500D59D70 /* Build configuration list for PBXNativeTarget "OptiPromptUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12E677CD2E93C96500D59D70 /* Debug */,
+				12E677CE2E93C96500D59D70 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 12E6779D2E93C96300D59D70 /* Project object */;
+}

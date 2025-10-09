@@ -1,0 +1,9 @@
+fastapi==0.115.0
+uvicorn==0.30.3
+httpx==0.27.0
+pydantic==2.8.2
+# Librería oficial para interacción directa con el daemon de Ollama (streaming token a token)
+ollama>=0.1.7,<0.2.0
+# websockets explícito (FastAPI trae soporte vía starlette, pero fijamos versión para estabilidad)
+websockets>=12.0,<13.0
+
