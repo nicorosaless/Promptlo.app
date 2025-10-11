@@ -28,9 +28,10 @@
 		12C95C972E93D87C003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
 		12C95CED2E9536FD003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
 		12C980F62E955042003A71A0 /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
-		12E677A52E93C96300D59D70 /* OptiPrompt.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OptiPrompt.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		12E677A52E93C96300D59D70 /* Promptlo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Promptlo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		12E677B22E93C96500D59D70 /* OptiPromptTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OptiPromptTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		12E677BC2E93C96500D59D70 /* OptiPromptUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OptiPromptUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		12EA3DA52E998B77007401DD /* OptiPrompt.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = OptiPrompt.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -117,9 +118,16 @@
 		12E677A62E93C96300D59D70 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				12E677A52E93C96300D59D70 /* OptiPrompt.app */,
+				12E677A52E93C96300D59D70 /* Promptlo.app */,
 				12E677B22E93C96500D59D70 /* OptiPromptTests.xctest */,
 				12E677BC2E93C96500D59D70 /* OptiPromptUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		12EA3DA72E998B77007401DD /* Products */ = {
+			isa = PBXGroup;
+			children = (
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -147,7 +155,7 @@
 			packageProductDependencies = (
 			);
 			productName = OptiPrompt;
-			productReference = 12E677A52E93C96300D59D70 /* OptiPrompt.app */;
+			productReference = 12E677A52E93C96300D59D70 /* Promptlo.app */;
 			productType = "com.apple.product-type.application";
 		};
 		12E677B12E93C96500D59D70 /* OptiPromptTests */ = {
@@ -237,6 +245,10 @@
 					ProjectRef = 12C95C972E93D87C003A71A0 /* OptiPrompt.xcodeproj */;
 				},
 				{
+					ProductGroup = 12EA3DA72E998B77007401DD /* Products */;
+					ProjectRef = 12EA3DA52E998B77007401DD /* OptiPrompt.xcodeproj */;
+				},
+				{
 					ProductGroup = 12C980F82E955042003A71A0 /* Products */;
 					ProjectRef = 12C980F62E955042003A71A0 /* OptiPrompt.xcodeproj */;
 				},
@@ -257,27 +269,6 @@
 			);
 		};
 /* End PBXProject section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		F00C0PYB4CK3ND0000000001 /* Embed Backend */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Embed Backend";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "set -euo pipefail\nSRC_BACKEND=\"${SRCROOT}/OptiPrompt/Resources/backend_py\"\nDEST=\"${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}/Contents/Resources\"\nif [ -d \"$SRC_BACKEND\" ]; then\n  mkdir -p \"$DEST\"\n  rsync -a --delete \"$SRC_BACKEND\" \"$DEST\"\n  echo \"[EmbedBackend] Copied backend_py to bundle.\"\nelse\n  echo \"[EmbedBackend][warn] Source backend_py not found at $SRC_BACKEND\"\nfi\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXResourcesBuildPhase section */
 		12E677A32E93C96300D59D70 /* Resources */ = {
@@ -302,6 +293,31 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		F00C0PYB4CK3ND0000000001 /* Embed Backend */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/OptiPrompt/Resources/backend_py",
+				"$(SRCROOT)/OptiPrompt/Resources/backend_py/app.py",
+				"$(SRCROOT)/OptiPrompt/Resources/backend_py/requirements.txt",
+			);
+			name = "Embed Backend";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(FULL_PRODUCT_NAME)/Contents/Resources/backend_py",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\nSRC_BACKEND=\"${SRCROOT}/OptiPrompt/Resources/backend_py\"\nDEST=\"${BUILT_PRODUCTS_DIR}/${FULL_PRODUCT_NAME}/Contents/Resources\"\nif [ -d \"$SRC_BACKEND\" ]; then\n  mkdir -p \"$DEST\"\n  rsync -a --delete --exclude=__pycache__ --exclude=.venv --exclude=venv \"$SRC_BACKEND\" \"$DEST\"\n  echo \"[EmbedBackend] Copied backend_py to bundle.\"\nelse\n  echo \"[EmbedBackend][warn] Source backend_py not found at $SRC_BACKEND\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		12E677A12E93C96300D59D70 /* Sources */ = {
@@ -378,7 +394,7 @@
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -394,7 +410,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -441,7 +457,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GCC_C_LANGUAGE_STANDARD = gnu17;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -451,7 +467,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -482,15 +498,13 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/OptiPrompt/Resources/backend_py/.venv/lib/python3.10/site-packages/pydantic_core",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				SUPPORTED_PLATFORMS = "macosx";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPrompt;
 				PRODUCT_BUNDLE_IDENTIFIER = heyho.Promptlo;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = Promptlo;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -509,6 +523,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = WBTW48ZU96;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -521,14 +536,13 @@
 				);
 				LIBRARY_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(PROJECT_DIR)/OptiPrompt/Resources/backend_py/.venv/lib/python3.10/site-packages/pydantic_core",
 				);
-				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				SUPPORTED_PLATFORMS = "macosx";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPrompt;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = heyho.Promptlo;
+				PRODUCT_NAME = Promptlo;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = macosx;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -547,7 +561,6 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPromptTests;
 				PRODUCT_BUNDLE_IDENTIFIER = heyho.PromptloTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -556,7 +569,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OptiPrompt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OptiPrompt";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Promptlo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OptiPrompt";
 			};
 			name = Debug;
 		};
@@ -577,7 +590,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OptiPrompt.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OptiPrompt";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Promptlo.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OptiPrompt";
 			};
 			name = Release;
 		};
@@ -588,7 +601,6 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = heyho.OptiPromptUITests;
 				PRODUCT_BUNDLE_IDENTIFIER = heyho.PromptloUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;

@@ -2,7 +2,7 @@ import Foundation
 
 struct AppSettings: Codable {
     var schemaVersion: Int = 1
-    var backendURL: String = "http://127.0.0.1:8080"
+    var backendURL: String = "http://127.0.0.1:8000"
     var replaceAutomatically: Bool = true
     var showNotifications: Bool = true
     var restoreClipboardAfterReplace: Bool = true

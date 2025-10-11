@@ -2,21 +2,21 @@
 
 Este documento describe cómo generar un .app que incluya el backend Python listo para ejecutar sin intervención del usuario.
 
-## 1. Preparar entorno backend (venv embebido)
-Ejecutar (antes de build Release):
+## 1. Backend Python y venv externo
+El backend Python se copia como código fuente al bundle en `Contents/Resources/backend_py`. El venv ya no se empaqueta dentro del .app; en su lugar, la app puede crear un venv externo en `~/Library/Application Support/Promptlo/venv` en el primer arranque basándose en `requirements.txt` embebido. Para desarrollo local puedes preparar un venv fuera de Resources:
+
 ```bash
-./Scripts/prepare_backend.sh
+./Scripts/prepare_backend.sh   # crea/actualiza build/backend_venv (NO se empaqueta)
 ```
-Esto crea `OptiPrompt/OptiPrompt/OptiPrompt/Resources/backend_py/venv` con dependencias instaladas. Este venv se empaqueta dentro del .app (Opción A). El usuario final no necesita instalar nada adicional (sólo Ollama con el modelo). Si no tiene el modelo, la app intentará usar fallback / instalarlo al primer optimize.
 
 ## 2. Incluir backend_py en el bundle
 Opciones:
-**A. Folder Reference (recomendado simple)**
+**A. Folder Reference (simple)**
 1. Arrastra `OptiPrompt/OptiPrompt/OptiPrompt/Resources/backend_py` a Xcode.
 2. Selecciona: "Create folder references" y marca el target `OptiPrompt`.
 3. Verifica en Build Phases > Copy Bundle Resources que aparece `backend_py`.
 
-**B. Run Script (más control / evita errores de referencia)**
+**B. Run Script (recomendado para control y exclusiones)**
 1. Añade un nuevo "Run Script Phase" antes de "Copy Bundle Resources".
 2. Contenido:
 ```bash
@@ -40,17 +40,22 @@ xcodebuild -scheme OptiPrompt -configuration Release build
 ```
 El backend será invocado mediante:
 - Vía `BackendProcessManager` que detecta primero `Bundle.main.resourcePath + /backend_py/app.py`.
-- Si existe `backend_py/venv/bin/python`, se usará ese intérprete.
+-- Si existe venv externo gestionado por la app, se usará su intérprete; si no, `/usr/bin/env python3`.
 
 ## 5. Firma y Notarización (opcional)
-Si distribuyes fuera de App Store:
-- Firma el binario y contenido Resources.
-- Asegúrate de firmar también los ejecutables dentro de `venv/bin` si fuera necesario para Gatekeeper.
+Si distribuyes fuera de App Store, puedes usar el script incluido:
+
+```bash
+export SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID1234)"
+export TEAM_ID="TEAMID1234"
+export NOTARY_PROFILE="PROMPTLO_NOTARY"   # configurado con xcrun notarytool store-credentials
+./Scripts/sign_and_notarize.sh build/Promptlo.app
+```
 
 ## 6. Limpieza / Actualización Dependencias
-Para actualizar dependencias:
+Para actualizar dependencias del backend durante desarrollo local:
 ```bash
-rm -rf OptiPrompt/OptiPrompt/OptiPrompt/Resources/backend_py/venv
+rm -rf build/backend_venv
 ./Scripts/prepare_backend.sh
 ```
 

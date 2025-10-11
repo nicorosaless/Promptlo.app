@@ -4,7 +4,7 @@ macOS app to optimize and refine prompts locally using models managed by Ollama.
 
 ## Key Features
 - Global hotkey: select text in any app, optimize it, and replace it.
-- Embedded FastAPI backend + venv (no need for users to manually install Python dependencies).
+- Embedded FastAPI backend (Python source only). The app can create an external venv on first run if needed; end users only need Ollama.
 - Automatic model prewarming to reduce first-use latency.
 - Metrics (TTFB and total duration) and notifications.
 - Management of selected model and fallback if not installed.
@@ -34,25 +34,49 @@ Promptlo.app
     backend_py/
       app.py
       requirements.txt
-      venv/ (Python dependencies)
 ```
 
 ## Backend Embedding & Prewarm
-The Python FastAPI backend lives in `Resources/backend_py` and is copied automatically into the app bundle via a Run Script build phase (`Embed Backend`). No manual setup is required for users. A lightweight request is launched after the first successful health check to load model weights (disable by setting `PROMPTLO_DISABLE_PREWARM=1`).
+The Python FastAPI backend lives in `Resources/backend_py` and is copied automatically into the app bundle via a Run Script build phase (`Embed Backend`). No manual setup is required for users. On first run, the app can create an external venv under Application Support based on the bundled `requirements.txt`. A lightweight request is launched after the first successful health check to load model weights (disable by setting `PROMPTLO_DISABLE_PREWARM=1`).
 
-If you modify backend Python dependencies:
+If you modify backend Python dependencies for local dev:
 ```bash
-./Scripts/prepare_backend.sh   # recreate / update the venv & requirements
+./Scripts/prepare_backend.sh   # create/update a local venv in build/backend_venv (not bundled)
 ```
 Then rebuild the app so the updated folder is re‑embedded.
 
 ## Quick Development
 ```bash
-# Prepare embedded venv (if you change requirements)
+# Build app (no sudo) and zip artifact
+./Scripts/build_app.sh Release
+
+# Prepare local venv (optional, for running backend manually)
 ./Scripts/prepare_backend.sh
 # Run manual backend (optional)
 python OptiPrompt/OptiPrompt/OptiPrompt/Resources/backend_py/app.py
+```
+
 # Launch app from Xcode
+
+Note: do not use sudo to run any of the scripts, as it can break Xcode permissions and the build will be blocked by the script's guard.
+
+## Sign and notarize (optional, for distribution)
+
+Set up a notarytool profile once (outside the repo):
+
+```bash
+xcrun notarytool store-credentials PROMPTLO_NOTARY \
+  --apple-id "you@example.com" --team-id "TEAMID1234" --password "app-specific-password"
+```
+
+Then sign and notarize the built app:
+
+```bash
+export SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID1234)"
+export TEAM_ID="TEAMID1234"
+export NOTARY_PROFILE="PROMPTLO_NOTARY"
+./Scripts/sign_and_notarize.sh build/Promptlo.app
+```
 ```
 
 ## Common Issues

@@ -276,7 +276,7 @@ final class BackendProcessManager: ObservableObject {
         p.executableURL = URL(fileURLWithPath: pythonExec)
         p.arguments = fullArgs
         p.environment = envMerging(base: ProcessInfo.processInfo.environment, custom: [
-            "PORT": extractPort(from: settings.backendURL) ?? "8080"
+            "PORT": extractPort(from: settings.backendURL) ?? "8000"
         ])
         let out = Pipe(); let err = Pipe();
         p.standardOutput = out; p.standardError = err
