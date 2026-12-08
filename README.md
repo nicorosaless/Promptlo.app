@@ -1,5 +1,7 @@
 # Promptlo (formerly OptiPrompt)
 
+> **Archived.** Side project from October 2025, no longer maintained.
+
 macOS app to optimize and refine prompts locally using models managed by Ollama.
 
 ## Key Features
